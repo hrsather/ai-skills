@@ -18,6 +18,14 @@ Or in `~/.claude/settings.json`:
 "enabledPlugins": { "sdlc@ai-skills": true }
 ```
 
+### pi
+
+`package.json` makes the repo a [pi](https://pi.dev) package that loads every `plugins/*/skills` directory (skills only, not hooks):
+
+```
+pi install git:github.com/hrsather/ai-skills
+```
+
 ## Plugins
 
 ### sdlc
