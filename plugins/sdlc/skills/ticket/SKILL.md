@@ -28,10 +28,10 @@ forge runs two kinds of issue. A **code** issue has a `repo:<name>` label: forge
    - **Description:** the seven items above as `##` sections with terse bullets, plus a `## Context` section with the files, links and facts you found in step 1, so the agent doesn't redo the research.
    - **Labels:** `repo:<name>` (the repo's name, without the owner; omit for ops issues) and any `cap:` labels.
 4. **Confirm.** Show the draft and ask for a yes. Edit until the user agrees.
-5. **File and delegate** with the Linear tools (the Linear MCP or connector), acting as the user, in this order:
+5. **File and queue** with the Linear tools (the Linear MCP or connector), acting as the user, in this order:
    - Make sure the `repo:<name>` label exists in the team the user names (ask once if there are several and none is obvious); create it in that team if missing.
-   - Create the issue with all its labels.
-   - Look up the **forge** app user and set it as the assignee. In Linear, assigning an issue to an app makes it the delegate. It must be done from the user's own account: forge ignores issues delegated by anyone else.
-   - Reply with the issue link and "delegated to forge".
+   - Create the issue in **Todo** with all its labels plus `forge:auto`. If the work depends on other issues, add them as "blocked by" relations.
+   - forge delegates a `forge:auto` issue in Todo to itself within a poll once nothing blocks it, so don't assign it. Only if the user says to run it now regardless, look up the **forge** app user and set it as the assignee instead (assigning an issue to an app makes it the delegate); forge still waits for open blockers.
+   - Reply with the issue link and "queued for forge" (or "delegated to forge").
 
-If no Linear tools are available, print the final title, description and labels, and tell the user the three steps to do from their own Linear account: create the issue with those labels (creating a missing `repo:` label first), then assign it to forge.
+If no Linear tools are available, print the final title, description and labels, and tell the user what to do from their own Linear account: create the issue in Todo with those labels plus `forge:auto` (creating a missing `repo:` label first) and add any "blocked by" relations.
