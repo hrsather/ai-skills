@@ -29,9 +29,9 @@ forge runs two kinds of issue. A **code** issue has a `repo:<name>` label: forge
    - **Labels:** `repo:<name>` (the repo's name, without the owner; omit for ops issues) and any `cap:` labels.
 4. **Confirm.** Show the draft and ask for a yes. Edit until the user agrees.
 5. **File and queue** with the Linear tools (the Linear MCP or connector), acting as the user, in this order:
-   - Make sure the `repo:<name>` label exists in the team the user names (ask once if there are several and none is obvious); create it in that team if missing.
-   - Create the issue in **Todo** with all its labels plus `forge:auto`. If the work depends on other issues, add them as "blocked by" relations.
-   - forge delegates a `forge:auto` issue in Todo to itself within a poll once nothing blocks it, so don't assign it. Only if the user says to run it now regardless, look up the **forge** app user and set it as the assignee instead (assigning an issue to an app makes it the delegate); forge still waits for open blockers.
-   - Reply with the issue link and "queued for forge" (or "delegated to forge").
+   - Make sure the `repo:<name>` label exists in the team the user names (ask once if there are several and none is obvious); create it in that team if missing. Make sure a `forge:auto` label exists too; if missing, create it as a workspace label.
+   - forge delegates any issue in Todo labeled `forge:auto` to itself within about 20 seconds once nothing open blocks it, so the blockers must be in place before the issue reaches Todo. Create the issue in **one call**, in Todo, with all its labels plus `forge:auto` and any issues it depends on as "blocked by" relations (`blockedBy`). If the tools can't set relations at creation, create it in Backlog, add the relations, then move it to Todo last.
+   - Don't assign it. Only if the user asks to start it now, also set the **forge** app user as the assignee (assigning an issue to an app makes it the delegate; forge still waits for open blockers). It must be done from the user's own account: forge rejects issues anyone else delegates.
+   - Reply with the issue link and "queued for forge" ("delegated to forge" if you assigned it), naming any open blockers it will wait on.
 
-If no Linear tools are available, print the final title, description and labels, and tell the user what to do from their own Linear account: create the issue in Todo with those labels plus `forge:auto` (creating a missing `repo:` label first) and add any "blocked by" relations.
+If no Linear tools are available, print the final title, description and labels, and tell the user what to do from their own Linear account: create the issue in Backlog with those labels plus `forge:auto` (creating a missing `repo:` or `forge:auto` label first), add any "blocked by" relations, then move it to Todo.
