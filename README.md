@@ -37,11 +37,11 @@ A spec-first pipeline for agentic coding. `ship` is the entry point and runs the
 | `ship` | The pipeline: worktree → spec → design → build → review → green → reach out → log → clean up |
 | `grill-me` | Interview until the task is specified, then write `SPEC-<worktree>.md` |
 | `propose-options` | Three designs from Sonnet agents, an Opus judge picks one |
-| `ticket` | Interview like `grill-me`, then file a Linear issue and delegate it to forge |
 | `pre-push-review` | Fresh Opus review of the branch before it goes to GitHub |
 | `pr-review-loop` | Fix AI review comments and failing checks, capped at 5 rounds |
 | `handoff` | Write `HANDOFF-<worktree>.md` for the next session |
 | `unblock` | Draft an ask for a person when Claude is truly stuck |
+| `ticket` | Standalone, not run by `ship`: interview like `grill-me`, then file a Linear issue and delegate it to forge |
 
 Hooks:
 - `SessionStart`: points a new session at the worktree's `HANDOFF-` and `SPEC-` files.
