@@ -10,7 +10,7 @@ forge treats the issue as the approved spec: once it is delegated, an agent buil
 
 forge runs two kinds of issue. A **code** issue has a `repo:<name>` label: forge works in a fresh worktree of that repo and merges the PR when green. An **ops** issue has no `repo:` label (checking logs, an account, a question): forge investigates and posts its findings on the issue, with no PR.
 
-For repo upkeep without a known fix (missing or stale `AGENTS.md`/`CLAUDE.md`, no CI, missing setup steps, test gaps), file a `flow:improve` issue instead: `repo:<name>` plus `flow:improve`, with a `## Why` that lists the evidence. forge runs a read-only audit of the repo and files each concrete fix as its own issue for the user to promote. Agents inside a forge job don't use this skill: they run `forge request improve <repo> "<why>"` (an audit) or `forge request feature|bug <repo> "<title>" "<body>"` (to triage), which file or reuse the issue for them.
+For repo upkeep without a known fix (missing or stale `AGENTS.md`/`CLAUDE.md`, no CI, missing setup steps, test gaps), don't use this skill: run `forge request improve <repo> "<the evidence>"` at a shell. It files a `flow:improve` issue (or adds to one not yet started) for a read-only audit, which files each concrete fix as its own issue for the user to promote. Inside a forge job, agents use `forge request improve|feature|bug` instead of this skill.
 
 ## Steps
 
@@ -20,7 +20,7 @@ For repo upkeep without a known fix (missing or stale `AGENTS.md`/`CLAUDE.md`, n
    - **Done when:** concrete, checkable acceptance criteria. For ops issues: what the findings must answer.
    - **Scope:** what is in, and what is explicitly out.
    - **Constraints:** compatibility, cost, security, anything the agent must not touch.
-   - **Verification:** how to show it works **before merge**: the tests to add or run, the commands and their expected output, or the evidence to put in the PR. Use as little production code as possible to prove it: tests, scripts, a sandbox or a dry run, not new code paths added only for the check. For ops issues: how to back up each finding. forge's spec judge rejects or fills in an issue without this.
+   - **Verification:** how to show it works **before merge**: the tests to add or run, the commands and their expected output, or the evidence to put in the PR. Use as little production code as possible to prove it: tests, scripts, a sandbox or a dry run, not new code paths added only for the check. For ops issues: how to back up each finding. If it's missing, forge's spec judge writes one from the code and asks the user only when it can't.
    - **Decide alone:** what the agent may choose itself. Default: anything reversible within scope.
    - **Capabilities:** external access the job needs. Choose only from the `cap:` labels that already exist in Linear; never create one. If the job needs access no existing label gives, say so and stop. Default: none.
 
@@ -28,7 +28,7 @@ For repo upkeep without a known fix (missing or stale `AGENTS.md`/`CLAUDE.md`, n
 3. **Draft the issue** in the chat:
    - **Title:** imperative, under 70 characters.
    - **Description:** the seven items above as `##` sections with terse bullets, plus a `## Context` section with the files, links and facts you found in step 1, so the agent doesn't redo the research.
-   - **Labels:** `repo:<name>` (the repo's name, without the owner; omit for ops issues), `flow:improve` for an audit, and any `cap:` labels.
+   - **Labels:** `repo:<name>` (the repo's name, without the owner; omit for ops issues) and any `cap:` labels.
 4. **Confirm.** Show the draft and ask for a yes. Edit until the user agrees.
 5. **File and queue** with the Linear tools (the Linear MCP or connector), acting as the user, in this order:
    - Make sure the `repo:<name>` label exists in the team the user names (ask once if there are several and none is obvious); create it in that team if missing. Make sure a `forge:auto` label exists too; if missing, create it as a workspace label.
