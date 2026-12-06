@@ -3,7 +3,7 @@ name: grill-me
 description: Interview the user thoroughly until the task is fully specified, including what Claude may decide alone, then write SPEC-<worktree>.md. Run this before starting any non-trivial change (new feature, behavior change, infra change, anything touching more than a couple of files). Skip it for typos, one-line fixes, and tasks the user already specified in detail.
 metadata:
   author: hsather
-  version: "1.1"
+  version: "1.2"
 ---
 
 Get to a spec good enough that a fresh agent could build, review and ship the change from it alone. This is the user's main time investment: after it is approved, Claude works on its own until the PR is green and doesn't come back with questions it could have asked now. Be thorough.
@@ -17,7 +17,7 @@ Get to a spec good enough that a fresh agent could build, review and ship the ch
    - **Scope:** what is in, and what is explicitly out.
    - **Constraints:** repos, environments, compatibility, cost, security, approvals.
    - **Risks:** what could break or be destroyed, and how it rolls back.
-   - **Verification:** the commands or checks that prove it works.
+   - **Verification:** how to show it works **before merge**: the tests to add or run, the commands and their expected output, or the evidence to put in the PR. Use as little production code as possible to prove it: tests, scripts, a sandbox or a dry run, not new code paths added only for the check. Add any check that can only happen after deploy as a separate item.
    - **Authority:** what Claude may decide alone and what needs the user. Default: decide anything reversible within scope; ask about destructive changes, security, access, cost and scope.
    - **People:** who reviews or approves, and who else might need to be asked for something.
 
