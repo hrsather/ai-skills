@@ -41,7 +41,7 @@ A spec-first pipeline for agentic coding. `ship` is the entry point and runs the
 | `pr-review-loop` | Fix AI review comments and failing checks, capped at 5 rounds |
 | `handoff` | Write `HANDOFF-<worktree>.md` for the next session |
 | `unblock` | Draft an ask for a person when Claude is truly stuck |
-| `ticket` | Standalone, not run by `ship`: interview like `grill-me`, then file a Linear issue labeled `forge:auto`, which forge picks up once nothing blocks it |
+| `ticket` | Standalone, not run by `ship`: interview like `grill-me`, then file a Linear issue labeled `forge:auto`, which forge picks up once nothing blocks it (for a read-only repo audit, `forge request improve` instead) |
 
 Hooks:
 - `SessionStart`: points a new session at the worktree's `HANDOFF-` and `SPEC-` files.
